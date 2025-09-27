@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Message</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Front Page Styles */
+        .front-page {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .enter-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .enter-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+            background: linear-gradient(45deg, #ee5a24, #ff6b6b);
+        }
+
+        /* Second Page Styles */
+        .second-page {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            height: 100vh;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-container {
+            text-align: center;
+            z-index: 100;
+            opacity: 0;
+            animation: fadeInMessage 2s ease-out 1s forwards;
+        }
+
+        .message-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.4;
+            margin-bottom: 20px;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .emoji-container {
+            font-size: 48px;
+            margin-top: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .flower-1 { animation: blowIn1 3s ease-out forwards; }
+        .flower-2 { animation: blowIn2 3s ease-out 0.2s forwards; }
+        .flower-3 { animation: blowIn3 3s ease-out 0.4s forwards; }
+        .flower-4 { animation: blowIn4 3s ease-out 0.6s forwards; }
+        .flower-5 { animation: blowIn5 3s ease-out 0.8s forwards; }
+        .flower-6 { animation: blowIn6 3s ease-out 1s forwards; }
+        .flower-7 { animation: blowIn7 3s ease-out 1.2s forwards; }
+        .flower-8 { animation: blowIn8 3s ease-out 1.4s forwards; }
+
+        @keyframes fadeInMessage {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes blowIn1 {
+            0% {
+                opacity: 0;
+                transform: translateX(-100vw) translateY(20vh) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(10vw) translateY(15vh) rotate(360deg);
+            }
+        }
+
+        @keyframes blowIn2 {
+            0% {
+                opacity: 0;
+                transform: translateX(100vw) translateY(30vh) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(85vw) translateY(25vh) rotate(-360deg);
+            }
+        }
+
+        @keyframes blowIn3 {
+            0% {
+                opacity: 0;
+                transform: translateX(-100vw) translateY(60vh) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(15vw) translateY(70vh) rotate(360deg);
+            }
+        }
+
+        @keyframes blowIn4 {
+            0% {
+                opacity: 0;
+                transform: translateX(100vw) translateY(80vh) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(80vw) translateY(75vh) rotate(-360deg);
+            }
+        }
+
+        @keyframes blowIn5 {
+            0% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(30vw) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(10vh) translateX(25vw) rotate(360deg);
+            }
+        }
+
+        @keyframes blowIn6 {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) translateX(70vw) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(85vh) translateX(75vw) rotate(-360deg);
+            }
+        }
+
+        @keyframes blowIn7 {
+            0% {
+                opacity: 0;
+                transform: translateY(-100vh) translateX(60vw) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(20vh) translateX(65vw) rotate(360deg);
+            }
+        }
+
+        @keyframes blowIn8 {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) translateX(40vw) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(80vh) translateX(35vw) rotate(-360deg);
+            }
+        }
+
+        .floating-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-5px) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(-5deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .message-text {
+                font-size: 24px;
+                padding: 0 15px;
+            }
+            
+            .emoji-container {
+                font-size: 36px;
+            }
+            
+            .flower {
+                font-size: 30px;
+            }
+            
+            .enter-button {
+                font-size: 20px;
+                padding: 15px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Front Page -->
+    <div class="front-page" id="frontPage">
+        <button class="enter-button" onclick="showSecondPage()">
+            ✨ Enter ✨
+        </button>
+    </div>
+
+    <!-- Second Page -->
+    <div class="second-page" id="secondPage">
+        <div class="message-container">
+            <div class="message-text">
+                THANKS BESTIE for coming in my life and make it beautiful
+            </div>
+            <div class="emoji-container">
+                🤍 ☮
+            </div>
+        </div>
+        
+        <!-- Animated Flowers -->
+        <div class="flower flower-1">🌸</div>
+        <div class="flower flower-2">🌺</div>
+        <div class="flower flower-3">🌻</div>
+        <div class="flower flower-4">🌷</div>
+        <div class="flower flower-5">🌹</div>
+        <div class="flower flower-6">🌼</div>
+        <div class="flower flower-7">🌸</div>
+        <div class="flower flower-8">🌺</div>
+    </div>
+
+    <script>
+        function showSecondPage() {
+            const frontPage = document.getElementById('frontPage');
+            const secondPage = document.getElementById('secondPage');
+            
+            // Hide front page with fade effect
+            frontPage.style.transition = 'opacity 1s ease-out';
+            frontPage.style.opacity = '0';
+            
+            setTimeout(() => {
+                frontPage.style.display = 'none';
+                secondPage.style.display = 'flex';
+                
+                // Add floating animation to flowers after they finish blowing in
+                setTimeout(() => {
+                    const flowers = document.querySelectorAll('.flower');
+                    flowers.forEach(flower => {
+                        flower.classList.add('floating-animation');
+                    });
+                }, 3000);
+                
+            }, 1000);
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'985ba75b93e04424',t:'MTc1ODk4Mjk1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
